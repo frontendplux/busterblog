@@ -1,9 +1,20 @@
 <?php 
-   define('db_host','localhost');
-   define('db_user','root');
-   define('db_pass','');
-   define('db_name','busterblog2');
+$host = $_SERVER['HTTP_HOST'] ?? '';
 
+if ($host === 'localhost' || str_contains($host, '127.0.0.1')) {
+
+    define('db_host', 'localhost');
+    define('db_user', 'root');
+    define('db_pass', '');
+    define('db_name', 'busterblog2');
+
+} else {
+
+    define('db_host', 'localhost');
+    define('db_user', 'bustofrj_busterblog');
+    define('db_pass', 'Samuel252.');
+    define('db_name', 'bustofrj_busterblog');
+}
    $conn=new mysqli(db_host,db_user,db_pass) or die('unknow database connection');
    $conn->query('create database if not exists '. db_name);
    $conn->select_db(db_name);
