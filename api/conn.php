@@ -1,7 +1,7 @@
 <?php 
 $host = $_SERVER['HTTP_HOST'] ?? '';
 
-if ($host === 'localhost' || str_contains($host, '127.0.0.1')) {
+if ($host === 'localhost' || str_contains($host, '127.0.0.1') || str_contains($host, 'localhost')) {
 
     define('db_host', 'localhost');
     define('db_user', 'root');

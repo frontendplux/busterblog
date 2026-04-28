@@ -18,15 +18,15 @@ import { Read, readFunction } from "./pages/single.js";
 window.onload=()=>{
     loaderPage(window.location.pathname);
 }
-   export const company={
-        name:"Busterblog",
-        server:"http://"+window.location.hostname+":3000/api",
-        social_space:{
-            facebook:"https://facebook.com",
-            instagram:"https://instagram.com",
-            twitter:"https://twitter.com"
-        }
+  export const company = {
+    name: "Busterblog",
+    server:"/api/index.php",
+    social_space: {
+        facebook: "https://facebook.com",
+        instagram: "https://instagram.com",
+        twitter: "https://twitter.com"
     }
+};
 
 export function formatNewsDate(mysqlDate) {
     const date = new Date(mysqlDate);
