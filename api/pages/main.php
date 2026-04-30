@@ -807,4 +807,129 @@ public function check_auth($data) {
     ];
 }
 
+
+public function get_categories($data){
+
+    $page  = (int)($data['page'] ?? 1);
+    $limit = 10;
+    $offset = ($page - 1) * $limit;
+
+    // ✅ Total count
+    $totalRes = $this->conn->query("SELECT COUNT(*) as total FROM categories");
+    $total = $totalRes->fetch_assoc()['total'];
+
+    // ✅ Fetch paginated data
+    $stmt = $this->conn->prepare("
+        SELECT id, name, keywords, description, slug, status, created_at
+        FROM categories
+        ORDER BY id DESC
+        LIMIT ?, ?
+    ");
+    $stmt->bind_param("ii", $offset, $limit);
+    $stmt->execute();
+
+    $categories = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+    return [
+        "success" => true,
+        "data" => $categories,
+        "meta" => [
+            "page" => $page,
+            "limit" => $limit,
+            "total" => $total,
+            "totalPages" => ceil($total / $limit)
+        ]
+    ];
+}
+
+
+
+public function delete_category($data){
+
+    $id = (int)($data['id'] ?? 0);
+
+    if (!$id) {
+        return ["success" => false, "message" => "Invalid ID"];
+    }
+
+    // ❗ Check if category is used in blog
+    $stmt = $this->conn->prepare("
+        SELECT COUNT(*) as total 
+        FROM blog 
+        WHERE category = (
+            SELECT slug FROM categories WHERE id = ?
+        )
+    ");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    $count = $stmt->get_result()->fetch_assoc()['total'];
+
+    if ($count > 0) {
+        return [
+            "success" => false,
+            "message" => "Cannot delete: category has posts"
+        ];
+    }
+
+    // ✅ Delete category
+    $stmt = $this->conn->prepare("DELETE FROM categories WHERE id = ?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    return ["success" => true];
+}
+
+public function admin_get_category($data){
+    $id = (int)$data['id'];
+
+    $stmt = $this->conn->prepare("SELECT * FROM categories WHERE id = ? LIMIT 1");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+
+    return [
+        "success" => true,
+        "data" => $stmt->get_result()->fetch_assoc()
+    ];
+}
+
+public function admin_create_category($data){
+
+    $stmt = $this->conn->prepare("
+        INSERT INTO categories (name, slug, keywords, description, status, created_at)
+        VALUES (?, ?, ?, ?, ?, NOW())
+    ");
+
+    $stmt->bind_param("sssss",
+        $data['name'],
+        $data['slug'],
+        $data['keywords'],
+        $data['description'],
+        $data['status']
+    );
+
+    return ["success" => $stmt->execute()];
+}
+
+
+public function admin_update_category($data){
+
+    $stmt = $this->conn->prepare("
+        UPDATE categories
+        SET name=?, slug=?, keywords=?, description=?, status=?
+        WHERE id=?
+    ");
+
+    $stmt->bind_param("sssssi",
+        $data['name'],
+        $data['slug'],
+        $data['keywords'],
+        $data['description'],
+        $data['status'],
+        $data['id']
+    );
+
+    return ["success" => $stmt->execute()];
+}
+
 }

@@ -5,10 +5,7 @@ export function adminPostList() {
         <header class="bg-dark text-white py-4 border-bottom border-danger border-5">
             <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
                 <div>
-                    <h5 class="text-danger fw-black text-uppercase small mb-1">Editorial Control</h5>
-                    <h1 class="h3 fw-black text-uppercase m-0">
-                        Article <span class="text-danger">Queue</span>
-                    </h1>
+                    <h1><img src="${company.logo}" alt="${company.name}" style="width:50px"></h1>
                 </div>
 
                 <div class="d-flex gap-3 align-items-center">
@@ -28,6 +25,11 @@ export function adminPostList() {
                 </div>
             </div>
         </header>
+        <nav class="position-sticky top-0 bg-white p-2 border-bottom shadow-sm z-10">
+             <div class="container text-capitalize">
+                <a href="/admin/category" class="text-decoration-none">category</a>
+             </div>
+        </nav>
 
         <main class="container-fluid px-lg-5 py-5 bg-light min-vh-100">
 

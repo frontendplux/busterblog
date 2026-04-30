@@ -46,7 +46,7 @@ export async function home(){
     SEO({
     title: company.name + ' | ' + first.title,
     description: company.name + ': ' + first.description,
-    image: `/uploads/${first.thumbnail}`,
+    image: company.logo,
     url: window.location.href
 });
 
@@ -170,7 +170,7 @@ export async function home(){
 
                                     <div class="col-8 ps-3">
                                         <h6 class="fw-bold mb-1">${article.title}</h6>
-                                        <a href="/${article.category }" class="text-danger small fw-bold text-uppercase">
+                                        <a href="/${article.category}" class="text-danger small fw-bold text-uppercase">
                                             ${article.category_name}
                                         </a>
                                     </div>

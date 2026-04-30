@@ -140,6 +140,33 @@ case 'admin_check_auth':
     echo json_encode($auth->check_auth($data));
 break;
 
+case 'admin_get_categories':
+    echo json_encode($auth->get_categories($data));
+break;
+
+
+case 'admin_get_categories':
+    echo json_encode($auth->get_categories($data));
+break;
+
+
+case 'admin_delete_category':
+    echo json_encode($auth->delete_category($data));
+break;
+
+
+case 'admin_get_category':
+    echo json_encode($auth->admin_get_category($data));
+break;
+
+case 'admin_create_category':
+    echo json_encode($auth->admin_create_category($data));
+break;
+
+case 'admin_update_category':
+    echo json_encode($auth->admin_update_category($data));
+break;
+
 
 
     case 'most_viewed':

@@ -1,4 +1,6 @@
 import { about } from "./pages/about.js";
+import { adminCreateCategory } from "./pages/admin/admincreatecat.js";
+import { adminCategoryManager } from "./pages/admin/categorylist.js";
 import { createPost, createPostFunction } from "./pages/admin/createpost.js";
 import { adminDashboard } from "./pages/admin/dashboard.js";
 import { adminLogin, adminLoginFunction } from "./pages/admin/index.js";
@@ -21,6 +23,8 @@ window.onload=()=>{
   export const company = {
     name: "Busterblog",
     server:"/api/index.php",
+    icon: "/image/icon.png",
+    logo: "/image/logo.png",
     social_space: {
         facebook: "https://facebook.com",
         instagram: "https://instagram.com",
@@ -64,7 +68,7 @@ export function SEO(data = {}) {
 
     const url = data.url || window.location.href;
 
-    const image = data.image || `${window.location.origin}/default-image.jpg`;
+    const image = data.image || company.logo;
 
     // ✅ NEW: keywords
     const keywords = Array.isArray(data.keywords)
@@ -207,6 +211,17 @@ async function loaderPage(path){
                     await checkAuth() ? null : window.location.href = "/admin/login";
                    app.innerHTML=await adminPostList();
                    adminPostListFunction()
+                    break;
+            
+                case '/category':
+                case '/categories':
+                    await checkAuth() ? null : window.location.href = "/admin/login";
+                   app.innerHTML=await adminCategoryManager();
+                    break;
+
+                case '/create-category':
+                    await checkAuth() ? null : window.location.href = "/admin/login";
+                   app.innerHTML=await adminCreateCategory();
                     break;
             
                 default:
